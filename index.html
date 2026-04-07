@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HomeShine - Cleaning Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════ LOGIN ══════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="lang-switcher">
+    <button onclick="setLang('pt')" id="lang-pt" class="lang-btn active">🇧🇷 PT</button>
+    <button onclick="setLang('en')" id="lang-en" class="lang-btn">🇺🇸 EN</button>
+    <button onclick="setLang('es')" id="lang-es" class="lang-btn">🇪🇸 ES</button>
+  </div>
+  <div class="login-brand">
+    <div class="logo-icon">
+      <img src="./assets/img/logoV3.png" alt="HomeShine">
+    </div>
+    <h1></h1>
+    <p></p>
+  </div>
+  <div class="login-card">
+    <h2 id="login-title">Bem-vinda!</h2>
+    <div class="field">
+      <label id="label-username">Usuário</label>
+      <input type="text" id="login-user" placeholder="" autocomplete="username">
+    </div>
+    <div class="field">
+      <label id="label-password">Senha</label>
+      <input type="password" id="login-pass" placeholder="••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" id="btn-enter" onclick="doLogin()">Entrar</button>
+    <div class="login-error" id="login-error">Usuário ou senha incorretos.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ EMPLOYEE HOME ══════════════════════ -->
+<div id="screen-emp-home" class="screen">
+  <div class="home-header">
+    <div class="greeting">Olá, <span id="emp-greeting-name"></span> 👋</div>
+    <h2 id="emp-home-subtitle">Seu dia de hoje</h2>
+    <div class="date-badge" id="emp-date-badge"></div>
+  </div>
+  <div class="scroll-body" id="emp-jobs-list">
+    <div class="home-card-wrap" id="emp-jobs-wrap"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="showEmpTab('home')" id="nav-emp-home">
+      <span class="nav-icon">🏠</span><span class="nav-label" data-i18n="home">INÍCIO</span>
+    </button>
+    <button class="nav-item" onclick="showEmpTab('calendar')" id="nav-emp-cal">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="calendar">CALENDÁRIO</span>
+    </button>
+    <button class="nav-item" onclick="showEmpTab('history')" id="nav-emp-hist">
+      <span class="nav-icon">📋</span><span class="nav-label" data-i18n="history">HISTÓRICO</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ EMPLOYEE HISTORY ═══════════════════ -->
+<div id="screen-emp-history" class="screen">
+  <div class="home-header">
+    <div class="greeting" id="hist-greeting">Suas limpezas</div>
+    <h2 id="hist-title">Histórico</h2>
+  </div>
+  <div class="scroll-body" style="padding-top:16px;" id="emp-history-list"></div>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="showEmpTab('home')">
+      <span class="nav-icon">🏠</span><span class="nav-label" data-i18n="home">INÍCIO</span>
+    </button>
+    <button class="nav-item" onclick="showEmpTab('calendar')">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="calendar">CALENDÁRIO</span>
+    </button>
+    <button class="nav-item active" onclick="showEmpTab('history')">
+      <span class="nav-icon">📋</span><span class="nav-label" data-i18n="history">HISTÓRICO</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ EMPLOYEE CALENDAR ═════════════════ -->
+<div id="screen-emp-calendar" class="screen">
+  <div class="home-header">
+    <div class="greeting" id="cal-greeting">Seus agendamentos</div>
+    <h2 id="cal-title">Semana Atual</h2>
+  </div>
+  <div class="scroll-body" style="padding-top:16px;">
+    <div class="calendar-wrap">
+      <div class="week-label-row" id="cal-week-label"></div>
+      <div class="week-tabs" id="week-tabs"></div>
+    </div>
+    <div id="cal-day-detail"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="showEmpTab('home')">
+      <span class="nav-icon">🏠</span><span class="nav-label" data-i18n="home">INÍCIO</span>
+    </button>
+    <button class="nav-item active" onclick="showEmpTab('calendar')">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="calendar">CALENDÁRIO</span>
+    </button>
+    <button class="nav-item" onclick="showEmpTab('history')">
+      <span class="nav-icon">📋</span><span class="nav-label" data-i18n="history">HISTÓRICO</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ CHECKLIST ══════════════════════════ -->
+<div id="screen-checklist" class="screen">
+  <div class="checklist-header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2 id="cl-client-name"></h2>
+    <p id="cl-client-addr"></p>
+    <div class="checklist-progress">
+      <div class="prog-row">
+        <span id="cl-prog-text">Progresso</span>
+        <span id="cl-prog-label">0 / 0</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="cl-prog-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="route-info-card" id="cl-route-info" style="display:none;">
+    <div class="route-info-title">🗺️ <span id="route-info-label-text">Roteiro do Dia</span></div>
+    <div class="route-info-content" id="cl-route-text"></div>
+  </div>
+  <div class="scroll-body" style="padding-top:0;" id="cl-rooms"></div>
+  <div class="finish-btn-wrap" id="cl-finish-wrap" style="display:none">
+    <button class="btn btn-accent" id="btn-finish-job" onclick="finishJob()">🎉 Marcar limpeza como concluída</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ADMIN HOME ═════════════════════════ -->
+<div id="screen-admin-home" class="screen">
+  <div class="admin-header">
+    <div class="greeting" id="adm-greeting">Painel Admin</div>
+    <h2 id="adm-week-title">Programação da Semana</h2>
+  </div>
+  <div id="day-tabs-row" class="day-tabs"></div>
+  <div class="scroll-body" style="padding-top:0; padding-left:0; padding-right:0;" id="admin-schedule-list"></div>
+  <button class="fab" onclick="openAddSchedule()">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="showAdminTab('schedule')" id="nav-adm-sch">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="schedule">AGENDA</span>
+    </button>
+    <button class="nav-item" onclick="showAdminTab('clients')" id="nav-adm-cli">
+      <span class="nav-icon">🏡</span><span class="nav-label" data-i18n="clients">CLIENTES</span>
+    </button>
+    <button class="nav-item" onclick="showAdminTab('clients')" id="nav-adm-emp">
+      <span class="nav-icon">👩</span><span class="nav-label" data-i18n="team">EQUIPE</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ ADMIN CLIENTS ══════════════════════ -->
+<div id="screen-admin-clients" class="screen">
+  <div class="admin-header" style="padding-bottom:16px;">
+    <div class="greeting" id="adm-cli-greeting">Gerenciar</div>
+    <h2 id="adm-cli-title">Clientes &amp; Roteiros</h2>
+  </div>
+  <div class="scroll-body" style="padding-top:16px;" id="admin-clients-list"></div>
+  <button class="fab" onclick="openAddClient()">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="showAdminTab('schedule')" id="nav2-adm-sch">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="schedule">AGENDA</span>
+    </button>
+    <button class="nav-item active" onclick="showAdminTab('clients')" id="nav2-adm-cli">
+      <span class="nav-icon">🏡</span><span class="nav-label" data-i18n="clients">CLIENTES</span>
+    </button>
+    <button class="nav-item" onclick="showAdminTab('employees')" id="nav2-adm-emp">
+      <span class="nav-icon">👩</span><span class="nav-label" data-i18n="team">EQUIPE</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ ADMIN EMPLOYEES ════════════════════ -->
+<div id="screen-admin-employees" class="screen">
+  <div class="admin-header" style="padding-bottom:16px;">
+    <div class="greeting" id="adm-emp-greeting">Gerenciar</div>
+    <h2 id="adm-emp-title">Funcionárias</h2>
+  </div>
+  <div class="scroll-body" style="padding-top:16px;" id="admin-emp-list"></div>
+  <button class="fab" onclick="openAddEmployee()">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="showAdminTab('schedule')" id="nav3-adm-sch">
+      <span class="nav-icon">📅</span><span class="nav-label" data-i18n="schedule">AGENDA</span>
+    </button>
+    <button class="nav-item" onclick="showAdminTab('clients')" id="nav3-adm-cli">
+      <span class="nav-icon">🏡</span><span class="nav-label" data-i18n="clients">CLIENTES</span>
+    </button>
+    <button class="nav-item active" onclick="showAdminTab('employees')" id="nav3-adm-emp">
+      <span class="nav-icon">👩</span><span class="nav-label" data-i18n="team">EQUIPE</span>
+    </button>
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span><span class="nav-label" data-i18n="logout">SAIR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ ADMIN BOOK ═════════════════════════ -->
+<div id="screen-admin-book" class="screen">
+  <div class="admin-header" style="padding-bottom:16px;">
+    <button class="back-btn" style="background:rgba(255,255,255,.15);border:none;color:#fff;cursor:pointer;margin-bottom:12px;" onclick="showAdminTab('employees')">←</button>
+    <div class="greeting" id="book-cli-role">Cliente</div>
+    <h2 id="book-cli-name-title"></h2>
+  </div>
+  <div class="scroll-body" style="padding-top:16px;" id="book-content"></div>
+  <button class="fab" onclick="openAddNote()">＋</button>
+</div>
+
+<!-- ══════════════════════════════ MODALS ═════════════════════════════ -->
+
+<!-- Schedule Modal -->
+<div class="modal-overlay" id="modal-schedule">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-schedule')">✕</button>
+    <h3 id="modal-sch-title">Nova Programação</h3>
+    <input type="hidden" id="edit-sch-id">
+    <div class="field">
+      <label id="lbl-sch-date">Data</label>
+      <input type="date" id="sch-date">
+    </div>
+    <div class="field">
+      <label id="lbl-sch-client">Cliente</label>
+      <select id="sch-client"></select>
+    </div>
+    <div class="field">
+      <label id="lbl-sch-emp">Funcionárias</label>
+      <div id="sch-emp-checkboxes"></div>
+    </div>
+    <div class="field">
+      <label id="lbl-sch-route">🗺️ Informações do Roteiro</label>
+      <textarea id="sch-route-info" rows="3" placeholder="Ex: Entrada pela garagem, chave no cofre #3..."></textarea>
+    </div>
+    <div class="field">
+      <label id="lbl-sch-obs">Observação (opcional)</label>
+      <textarea id="sch-obs" rows="2" placeholder="Instruções especiais..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-schedule')" id="btn-sch-cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSchedule()" id="btn-sch-save">Salvar</button>
+    </div>
+    <div id="modal-sch-del-wrap" style="margin-top:10px;display:none;">
+      <button class="btn btn-danger" onclick="deleteSchedule()">🗑 Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="modal-overlay" id="modal-client">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-client')">✕</button>
+    <h3 id="modal-cli-title">Novo Cliente</h3>
+    <input type="hidden" id="edit-cli-id">
+    <div class="field">
+      <label id="lbl-cli-name">Nome do cliente / casa</label>
+      <input type="text" id="cli-name" placeholder="Ex: Família Silva">
+    </div>
+    <div class="field">
+      <label id="lbl-cli-addr">Endereço</label>
+      <input type="text" id="cli-addr" placeholder="Rua, número...">
+    </div>
+    <div class="divider"></div>
+    <div class="section-title" id="lbl-cleaning-route">Roteiro de Limpeza</div>
+    <div id="cli-rooms-editor"></div>
+    <button class="btn btn-outline" style="margin-top:8px;" onclick="addRoom()" id="btn-add-room">+ Adicionar Cômodo</button>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn btn-outline" onclick="closeModal('modal-client')" id="btn-cli-cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveClient()" id="btn-cli-save">Salvar</button>
+    </div>
+    <div id="modal-cli-del-wrap" style="margin-top:10px;display:none;">
+      <button class="btn btn-danger" onclick="deleteClient()" id="btn-cli-del">🗑 Excluir Cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Employee Modal -->
+<div class="modal-overlay" id="modal-employee">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-employee')">✕</button>
+    <h3 id="modal-emp-title">Nova Funcionária</h3>
+    <input type="hidden" id="edit-emp-id">
+    <div class="field">
+      <label id="lbl-emp-name">Nome completo</label>
+      <input type="text" id="emp-name" placeholder="Nome da funcionária">
+    </div>
+    <div class="field">
+      <label id="lbl-emp-user">Usuário (login)</label>
+      <input type="text" id="emp-username" placeholder="ex: ana.souza">
+    </div>
+    <div class="field">
+      <label id="lbl-emp-pass">Senha</label>
+      <input type="password" id="emp-pass" placeholder="mínimo 4 caracteres">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-employee')" id="btn-emp-cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveEmployee()" id="btn-emp-save">Salvar</button>
+    </div>
+    <div id="modal-emp-del-wrap" style="margin-top:10px;display:none;">
+      <button class="btn btn-danger" onclick="deleteEmployee()" id="btn-emp-del">🗑 Excluir Funcionária</button>
+    </div>
+  </div>
+</div>
+
+<!-- Note Modal (Book) -->
+<div class="modal-overlay" id="modal-note">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-note')">✕</button>
+    <h3 id="modal-note-title">Nova Nota</h3>
+    <input type="hidden" id="edit-note-id">
+    <div class="field">
+      <label id="lbl-note-title">Título</label>
+      <input type="text" id="note-title" placeholder="Ex: Certificações, Contato de emergência...">
+    </div>
+    <div class="field">
+      <label id="lbl-note-content">Conteúdo</label>
+      <textarea id="note-content" rows="5" placeholder="Informações..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-note')" id="btn-note-cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveNote()" id="btn-note-save">Salvar</button>
+    </div>
+    <div id="modal-note-del-wrap" style="margin-top:10px;display:none;">
+      <button class="btn btn-danger" onclick="deleteNote()">🗑 Excluir Nota</button>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/js/script.js"></script>
+</body>
+</html>
